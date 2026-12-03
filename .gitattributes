@@ -1,0 +1,2 @@
+# Preserve the exact encoding and mixed newline bytes used by decoder tests.
+tests/fixtures/gb18030.txt binary

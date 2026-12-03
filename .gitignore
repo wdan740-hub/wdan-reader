@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+playwright-report/
+test-results/
+.DS_Store
+*.tsbuildinfo
+
+.npm-cache/
+
+__pycache__/
+*.pyc

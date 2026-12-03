@@ -128,7 +128,9 @@ docs/            # 产品和技术文档
 3. 完成长文本阅读原型、进度保存与恢复，再加入阅读设置。
 4. 补齐异常处理和验收测试，完成首版安装包验证。
 
-当前仓库尚无应用实现。文档检查使用 `python3 -m unittest discover -s tests -p 'test_*.py'`；上述应用测试在实现阶段建立。遵守 AGENTS.md：每次改动更新相关测试，所有适用验证通过后创建 Git commit。
+首版工程已建立：Electron 45、React 19、TypeScript、Vite、TanStack Virtual、Vitest 和 Playwright；具体版本由 `package-lock.json` 锁定。SQLite 使用 Electron 内置 `node:sqlite`，文件读取、解码和数据库操作由独立工作线程串行执行；本机打包使用 `@electron/packager` 与 ASAR。超长单段落在渲染时拆成小块，持久化锚点仍采用原始段落编号。
+
+使用 `npm run check` 执行类型检查、生产构建、业务/数据库/保存队列测试和文档检查；使用 `npm run test:e2e` 执行真实 Electron 窗口集成测试；使用 `npm run package` 生成本机应用。开发与运行说明见[项目 README](../README.md)。遵守 AGENTS.md：每次改动更新相关测试，所有适用验证通过后创建 Git commit。
 
 ## 后续移动端
 
