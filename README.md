@@ -44,3 +44,13 @@ npm run package    # 生成当前操作系统/架构的本地应用到 release/
 - `tests/`：编码/存储/保存队列单元测试与 Electron 集成测试。
 
 [产品设计](docs/product-design.md) · [技术设计](docs/technical-design.md)
+
+## 提交与代码审查
+
+项目仓库：[wdan740-hub/wdan-reader](https://github.com/wdan740-hub/wdan-reader)。
+
+修改使用 `codex/` 前缀的分支。完成相关测试、运行 `npm run check` 和 `npm run test:e2e` 后提交并推送，通过面向 `main` 的 Pull Request 审查。具体约定见 [AGENTS.md](AGENTS.md)。
+
+在 Codex 的「代码审查」插件中选择 PR，或粘贴 PR 链接，然后点击 **Review with Codex**。可以要求重点检查数据丢失、进度恢复、编码切换和 IPC 安全；逐项确认发现的问题后再修复和验证。
+
+若要在 GitHub 评论区用 `@codex review` 触发云端审查，需要另行在 Codex 代码审查设置中启用该仓库。安装插件和启用云端自动审查是两个独立步骤。

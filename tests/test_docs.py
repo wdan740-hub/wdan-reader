@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DocumentationTests(unittest.TestCase):
     def test_local_markdown_links_resolve(self):
-        documents = list((ROOT / "docs").glob("*.md"))
+        documents = [ROOT / "README.md", ROOT / "AGENTS.md"]
+        documents.extend((ROOT / "docs").glob("*.md"))
         self.assertTrue(documents)
         for document in documents:
             for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", document.read_text()):
